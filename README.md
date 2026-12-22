@@ -32,3 +32,22 @@ records. It keeps route alerts and accessibility alerts apart (`kind`), turns th
 feed's "no end time" value into `None`, and raises `FeedError` if the feed has
 the wrong shape, an alert without an id, or a repeated id. Nothing is saved yet.
 That is the next task (W3-3).
+
+## Store alerts (W3-3)
+
+```
+python scripts/run_once.py          # read the feed and save it to data/alerts.db
+```
+
+`ttc_alerts/store.py` keeps one row per alert id in SQLite (`data/alerts.db`,
+not committed). Each snapshot does this:
+
+- a new id is inserted with `first_seen` and `last_seen` set to the snapshot time
+- a known id gets a new `last_seen` and any changed fields (severity, header...)
+- an alert that was open and is missing from the snapshot gets `gone_at` set.
+  That is the first snapshot where it was absent, so the real end was somewhere
+  between `last_seen` and `gone_at`. If the alert comes back, `gone_at` is cleared
+- an empty snapshot is refused, because it is more likely a broken download than
+  a quiet network
+
+Running the same snapshot twice adds no rows. How often to run it is W3-4.
