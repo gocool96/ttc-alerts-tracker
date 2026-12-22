@@ -1,0 +1,60 @@
+{
+  "routes": [
+    {
+      "id": "82899",
+      "route": "501",
+      "routeType": "Streetcar",
+      "alertType": "Planned",
+      "effect": "DETOUR",
+      "severity": "Critical",
+      "cause": "ACCIDENT",
+      "title": "Detour westbound via Dundas St E and Parliament St due to a collision.",
+      "headerText": "501 Queen: Detour westbound via Dundas St E and Parliament St due to a collision.",
+      "stopStart": "Queen St East at Neville Park Blvd",
+      "stopEnd": "Long Branch Loop",
+      "lastUpdated": "2026-12-21T08:23:51.127Z",
+      "activePeriod": {
+        "start": "2026-12-21T08:23:51.127Z",
+        "end": "0001-01-01T00:00:00Z"
+      }
+    },
+    {
+      "id": "82901",
+      "route": "501B",
+      "routeType": "Streetcar",
+      "alertType": "Planned",
+      "effect": "DETOUR",
+      "severity": "Critical",
+      "cause": "ACCIDENT",
+      "title": "Detour eastbound via Sumach, Eastern Ave and Broadview Ave due to a collision.",
+      "headerText": "501B Queen: Detour eastbound via Sumach, Eastern Ave and Broadview Ave due to a collision.",
+      "stopStart": "Queen St East at Broadview Ave",
+      "stopEnd": "Queen St East at Broadview Ave",
+      "lastUpdated": "2026-12-21T08:53:34.623Z",
+      "activePeriod": {
+        "start": "2026-12-21T08:53:34.623Z",
+        "end": "0001-01-01T00:00:00Z"
+      }
+    }
+  ],
+  "accessibility": [
+    {
+      "id": "82906",
+      "route": "1,5,34,63,90,109,164,334,363",
+      "routeType": "Escalator",
+      "alertType": "Planned",
+      "effect": "ACCESSIBILITY_ISSUE",
+      "severity": "Critical",
+      "cause": "MAINTENANCE",
+      "title": "Escalator 6 out of service between lower concourse and upper concourse while we perform maintenance. Escalator is expected to be back in service December 21, 2026.",
+      "headerText": "Cedarvale: Escalator 6 out of service between lower concourse and upper concourse while we perform maintenance. Escalator is expected to be back in service December 21, 2026.",
+      "stopStart": null,
+      "stopEnd": null,
+      "lastUpdated": "2026-12-21T09:38:14.493Z",
+      "activePeriod": {
+        "start": "2026-12-21T09:38:14.493Z",
+        "end": "2026-12-21T15:00:00Z"
+      }
+    }
+  ]
+}

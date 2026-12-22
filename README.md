@@ -4,7 +4,8 @@
 
 ## Status
 
-Not started. No code yet.
+Feed checked, no collection code yet. See [docs/FEED-CHECK.md](docs/FEED-CHECK.md):
+the live alerts feed works without a key, but its licence is not confirmed.
 
 ## Plan
 
