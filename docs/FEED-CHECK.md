@@ -25,9 +25,14 @@ streetcar, bus), severity, cause and a link between an alert and its route.
   `route` field is a list of routes served by that station, so they are **not**
   route disruptions and must be kept apart from the route analysis.
 - Alert ids were unique within the response.
-- Every alert had a start time and **no end time** (the end is
-  `0001-01-01T00:00:00Z`, meaning not set). The time an alert stops has to be
-  worked out by noticing when it disappears from the feed.
+- Every alert had a start time. Most route alerts have **no end time** (the end
+  is `0001-01-01T00:00:00Z`, meaning not set): 15 of 18 on 22 December. Many
+  accessibility alerts do have one (11 of 16), because maintenance is scheduled.
+  An end time is a planned time, not proof that the alert really ended. For
+  alerts without one, the end has to be worked out by noticing when the alert
+  disappears from the feed.
+  (The first version of this note said no alert had an end time. That was wrong
+  for the accessibility list, and was corrected in W3-2.)
 
 Values seen at one moment (not a full list):
 
