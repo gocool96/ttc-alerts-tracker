@@ -51,3 +51,21 @@ not committed). Each snapshot does this:
   a quiet network
 
 Running the same snapshot twice adds no rows. How often to run it is W3-4.
+
+## Schedule (W3-4)
+
+Two cron jobs on the server, run by a separate user that has no other access:
+
+```
+*/30 * * * *  scripts/poll.sh            # read the feed twice an hour, save to data/alerts.db
+55 23 * * *   scripts/publish_daily.sh   # once a day, write data/alerts.csv and commit if it changed
+```
+
+- Twice an hour is gentle. The TTC has no published terms for this feed, so the
+  project reads it as little as it can and sends a clear User-Agent.
+- The database is not committed. `data/alerts.csv` is, once a day, and only when
+  it changed. It has one row per alert and no alert text.
+- If the TTC asks us to stop, or the feed stops working, switch the job off and
+  change source (see docs/FEED-CHECK.md).
+
+Data source: Toronto Transit Commission (TTC) service alerts.
